@@ -1,3 +1,5 @@
+package model;
+
 public class ScheduledActivity
 {
     private Activity activity;

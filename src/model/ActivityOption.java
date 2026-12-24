@@ -1,3 +1,7 @@
+package model;
+
+import java.time.DayOfWeek;
+
 public class ActivityOption
 {
     private DayOfWeek day;

@@ -1,3 +1,5 @@
+package model;
+
 public class TimeSlot
 {
     private DayOfWeek day;

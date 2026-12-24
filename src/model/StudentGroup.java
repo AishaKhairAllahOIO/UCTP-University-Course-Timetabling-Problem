@@ -1,3 +1,5 @@
+package model;
+
 public class StudentGroup
 {
     private String name;

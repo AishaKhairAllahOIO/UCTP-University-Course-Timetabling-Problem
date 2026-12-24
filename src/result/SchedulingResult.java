@@ -1,3 +1,7 @@
+package result;
+
+import model.Schedule;
+
 import java.util.List;
 
 public class SchedulingResult

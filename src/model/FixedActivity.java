@@ -1,3 +1,5 @@
+package model;
+
 public class FixedActivity
 {
     private DayOfWeek day;

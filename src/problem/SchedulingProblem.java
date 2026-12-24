@@ -1,3 +1,7 @@
+package problem;
+
+import model.*;
+
 import java.util.List;
 
 public class SchedulingProblem

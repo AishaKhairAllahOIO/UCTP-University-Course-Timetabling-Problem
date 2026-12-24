@@ -1,3 +1,5 @@
+package model;
+
 public class Activity
 {
     private CourseOffering courseOffering;
