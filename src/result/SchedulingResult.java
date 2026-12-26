@@ -1,6 +1,8 @@
+
 package result;
 
 import model.Schedule;
+import search.SearchStatistics;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -12,15 +14,20 @@ public class SchedulingResult {
     private final List<Schedule> schedules;
 
     private final long executionTime;
-    private final long visitedStates;
     private final long memoryUsed;
+
+    private final long visitedStates;
+    private final long testedOptions;
+    private final long rejectedOptions;
+    private final long backtracks;
+    private final int maximumDepth;
 
     public SchedulingResult(
             boolean success,
             List<Schedule> schedules,
             long executionTime,
-            long visitedStates,
-            long memoryUsed
+            long memoryUsed,
+            SearchStatistics statistics
     ) {
 
         if (schedules == null) {
@@ -35,10 +42,13 @@ public class SchedulingResult {
             );
         }
 
-        if (executionTime < 0
-                || visitedStates < 0
-                || memoryUsed < 0) {
+        if (statistics == null) {
+            throw new IllegalArgumentException(
+                    "Search statistics cannot be null"
+            );
+        }
 
+        if (executionTime < 0 || memoryUsed < 0) {
             throw new IllegalArgumentException(
                     "Performance metrics cannot be negative"
             );
@@ -50,12 +60,23 @@ public class SchedulingResult {
             );
         }
 
+        if (success && schedules.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Successful result must contain schedules"
+            );
+        }
+
         this.success = success;
         this.schedules = new ArrayList<Schedule>(schedules);
 
         this.executionTime = executionTime;
-        this.visitedStates = visitedStates;
         this.memoryUsed = memoryUsed;
+
+        this.visitedStates = statistics.getVisitedStates();
+        this.testedOptions = statistics.getTestedOptions();
+        this.rejectedOptions = statistics.getRejectedOptions();
+        this.backtracks = statistics.getBacktracks();
+        this.maximumDepth = statistics.getMaximumDepth();
     }
 
     public boolean isSuccess() {
@@ -70,12 +91,28 @@ public class SchedulingResult {
         return executionTime;
     }
 
+    public long getMemoryUsed() {
+        return memoryUsed;
+    }
+
     public long getVisitedStates() {
         return visitedStates;
     }
 
-    public long getMemoryUsed() {
-        return memoryUsed;
+    public long getTestedOptions() {
+        return testedOptions;
+    }
+
+    public long getRejectedOptions() {
+        return rejectedOptions;
+    }
+
+    public long getBacktracks() {
+        return backtracks;
+    }
+
+    public int getMaximumDepth() {
+        return maximumDepth;
     }
 
     @Override
@@ -85,8 +122,12 @@ public class SchedulingResult {
                 "success=" + success +
                 ", schedules=" + schedules.size() +
                 ", executionTime=" + executionTime +
-                " ms, visitedStates=" + visitedStates +
-                ", memoryUsed=" + memoryUsed +
-                " bytes}";
+                " ms, memoryUsed=" + memoryUsed +
+                " bytes, visitedStates=" + visitedStates +
+                ", testedOptions=" + testedOptions +
+                ", rejectedOptions=" + rejectedOptions +
+                ", backtracks=" + backtracks +
+                ", maximumDepth=" + maximumDepth +
+                '}';
     }
 }
