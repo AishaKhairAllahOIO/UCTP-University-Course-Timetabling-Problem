@@ -24,6 +24,11 @@ public class BacktrackingSolver {
     private SearchStatistics statistics;
 
     private List<Activity> activities;
+    private long nextProgressTime;
+    private long searchStartTime;
+    private long[] deadEndsByDepth;
+    private long[] localDeadEndsByDepth;
+    private boolean firstDeadEndRecorded;
 
     public BacktrackingSolver(SchedulingProblem problem) {
 
@@ -42,14 +47,25 @@ public class BacktrackingSolver {
         state = new SearchState();
         statistics = new SearchStatistics();
 
-        activities = problem.getActivities();
+        activities = new ArrayList<>(problem.getActivities());
 
+        activities.sort(
+                java.util.Comparator.comparing(
+                        a -> a.getType() != model.ActivityType.THEORY
+                )
+        );
         long memoryBefore = getUsedMemory();
         long startTime = System.nanoTime();
+        searchStartTime = startTime;
+        deadEndsByDepth = new long[activities.size()];
+        localDeadEndsByDepth = new long[activities.size()];
+        firstDeadEndRecorded = false;
+        nextProgressTime = startTime + 1_000_000_000L;
 
         boolean success = backtrack(0);
 
         long endTime = System.nanoTime();
+        reportDeadEndDistribution();
         long memoryAfter = getUsedMemory();
 
         long executionTime =
@@ -85,9 +101,12 @@ public class BacktrackingSolver {
         List<ActivityOption> domain =
                 problem.getDomain(activity);
 
+        boolean hadConsistentOption = false;
+
         for (ActivityOption option : domain) {
 
             statistics.recordTestedOption();
+            reportProgressIfDue();
 
             ScheduledActivity candidate =
                     new ScheduledActivity(activity, option);
@@ -100,6 +119,8 @@ public class BacktrackingSolver {
                 statistics.recordRejectedOption();
                 continue;
             }
+
+            hadConsistentOption = true;
 
             // In-place assignment.
             state.assign(candidate);
@@ -115,7 +136,52 @@ public class BacktrackingSolver {
             statistics.recordBacktrack();
         }
 
+        // Every option has been exhausted without a complete solution.
+        deadEndsByDepth[index]++;
+        if (!hadConsistentOption) {
+            localDeadEndsByDepth[index]++;
+        }
+        if (!firstDeadEndRecorded) {
+            firstDeadEndRecorded = true;
+            long elapsedMs = (System.nanoTime() - searchStartTime) / 1_000_000;
+            System.out.println("FIRST_DEAD_END: elapsedMs=" + elapsedMs
+                    + ", depth=" + index
+                    + ", activity=" + activity
+                    + ", domainSize=" + domain.size()
+                    + ", local=" + !hadConsistentOption
+                    + ", visited=" + statistics.getVisitedStates()
+                    + ", tested=" + statistics.getTestedOptions()
+                    + ", rejected=" + statistics.getRejectedOptions()
+                    + ", backtracks=" + statistics.getBacktracks());
+            System.out.flush();
+        }
         return false;
+    }
+
+    private void reportDeadEndDistribution() {
+        StringBuilder summary = new StringBuilder("DEAD_ENDS_BY_DEPTH: ");
+        for (int i = 0; i < deadEndsByDepth.length; i++) {
+            if (deadEndsByDepth[i] != 0) {
+                summary.append(i).append("=")
+                        .append(deadEndsByDepth[i]).append("(local=")
+                        .append(localDeadEndsByDepth[i]).append(") ");
+            }
+        }
+        System.out.println(summary.toString());
+        System.out.flush();
+    }
+
+    private void reportProgressIfDue() {
+        long now = System.nanoTime();
+        if (now < nextProgressTime) return;
+        System.out.println("Progress: Visited=" + statistics.getVisitedStates()
+                + ", Tested=" + statistics.getTestedOptions()
+                + ", Rejected=" + statistics.getRejectedOptions()
+                + ", Backtracks=" + statistics.getBacktracks()
+                + ", Current depth=" + state.size()
+                + ", Max depth=" + statistics.getMaximumDepth());
+        reportDeadEndDistribution();
+        nextProgressTime = now + 1_000_000_000L;
     }
 
     private List<Schedule> buildSchedules() {

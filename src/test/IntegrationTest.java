@@ -112,7 +112,23 @@ public class IntegrationTest {
         );
 
         curriculum.addCourseOffering(offering);
+        //second course
+        Course aiCourse = new Course(
+                "Artificial Intelligence",
+                "AI"
+        );
 
+        CourseOffering aiOffering = new CourseOffering(
+                aiCourse,
+                null,
+                1,
+                2,
+                2,
+                Arrays.asList(theoryTeacher),
+                Arrays.asList(practicalTeacher)
+        );
+
+        curriculum.addCourseOffering(aiOffering);
         List<Cohort> cohorts = Arrays.asList(cohort);
 
         // 5. Generate activities automatically.
@@ -122,18 +138,18 @@ public class IntegrationTest {
         List<Activity> activities =
                 activityGenerator.generateActivities(cohorts);
 
-        check(activities.size() == 3,
+        check(activities.size() == 6,
                 "Expected one theory and two practical activities");
 
         check(countActivities(
                 activities,
                 ActivityType.THEORY
-        ) == 1, "Expected one theory activity");
+        ) == 2, "Expected one theory activity");
 
         check(countActivities(
                 activities,
                 ActivityType.PRACTICAL
-        ) == 2, "Expected two practical activities");
+        ) == 4, "Expected two practical activities");
 
         System.out.println(
                 "Test 1 - Activity generation passed!"
@@ -191,7 +207,7 @@ public class IntegrationTest {
 
         Schedule schedule = result.getSchedules().get(0);
 
-        check(schedule.getActivities().size() == 3,
+        check(schedule.getActivities().size() == 6,
                 "All three activities should be scheduled");
 
         System.out.println(
@@ -204,6 +220,8 @@ public class IntegrationTest {
         System.out.println(
                 "Test 4 - Final schedule validation passed!"
         );
+        printSchedule(schedule);
+
 
         // 10. Print statistics.
         System.out.println("\nScheduling Statistics:");
@@ -318,8 +336,67 @@ public class IntegrationTest {
             state.assign(scheduled);
         }
 
-        check(state.size() == 3,
+        check(state.size() == 6,
                 "Expected exactly three assignments");
+    }
+    private static void printSchedule(Schedule schedule) {
+
+        System.out.println("\nGenerated Schedule:");
+        System.out.println("----------------------------------------");
+
+        for (ScheduledActivity scheduled
+                : schedule.getActivities()) {
+
+            Activity activity = scheduled.getActivity();
+
+            String groupName;
+
+            if (activity.getGroup() == null) {
+                groupName = "Whole cohort";
+            } else {
+                groupName = activity.getGroup().getName();
+            }
+
+            System.out.println(
+                    "Course: " +
+                            activity.getCourseOffering()
+                                    .getCourse().getName()
+            );
+
+            System.out.println(
+                    "Type: " + activity.getType()
+            );
+
+            System.out.println(
+                    "Group: " + groupName
+            );
+
+            System.out.println(
+                    "Day: " + scheduled.getDay()
+            );
+
+            System.out.println(
+                    "Start period: " +
+                            scheduled.getStartPeriod()
+            );
+
+            System.out.println(
+                    "End period: " +
+                            scheduled.getEndPeriod()
+            );
+
+            System.out.println(
+                    "Teacher: " +
+                            scheduled.getTeacher().getName()
+            );
+
+            System.out.println(
+                    "Room: " +
+                            scheduled.getRoom().getName()
+            );
+
+            System.out.println("----------------------------------------");
+        }
     }
 
     private static void check(

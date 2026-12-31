@@ -1,0 +1,41 @@
+Periods per day: 9
+Case: 3 courses, 8 groups, 27 activities
+Total domain values: 128320
+Search started
+DEAD_ENDS_BY_DEPTH: 
+Success: true
+Visited: 28
+Tested: 771
+Rejected: 744
+Backtracks: 0
+Max depth: 27
+Search time: 8 ms
+Total time: 146 ms
+خوارزميات البحث الذكية - THEORY - Whole cohort | SUNDAY - Period 0 - باسل الخطيب - 1 (LECTURE_HALL)
+نظم تشغيل 1 - THEORY - Whole cohort | SUNDAY - Period 2 - مثنى خضر - 1 (LECTURE_HALL)
+شبكات عصبونية - THEORY - Whole cohort | SUNDAY - Period 4 - جورج كراز - 1 (LECTURE_HALL)
+خوارزميات البحث الذكية - PRACTICAL - G1 | SUNDAY - Period 6 - غفران كسحو - F2 (LAB)
+خوارزميات البحث الذكية - PRACTICAL - G2 | MONDAY - Period 0 - غفران كسحو - F2 (LAB)
+خوارزميات البحث الذكية - PRACTICAL - G3 | MONDAY - Period 2 - غفران كسحو - F2 (LAB)
+خوارزميات البحث الذكية - PRACTICAL - G4 | MONDAY - Period 4 - غفران كسحو - F2 (LAB)
+خوارزميات البحث الذكية - PRACTICAL - G5 | MONDAY - Period 6 - غفران كسحو - F2 (LAB)
+خوارزميات البحث الذكية - PRACTICAL - G6 | TUESDAY - Period 0 - غفران كسحو - F2 (LAB)
+خوارزميات البحث الذكية - PRACTICAL - G7 | TUESDAY - Period 2 - غفران كسحو - F2 (LAB)
+خوارزميات البحث الذكية - PRACTICAL - G8 | TUESDAY - Period 4 - غفران كسحو - F2 (LAB)
+نظم تشغيل 1 - PRACTICAL - G1 | TUESDAY - Period 6 - يوسف الرفاعي - F2 (LAB)
+نظم تشغيل 1 - PRACTICAL - G2 | WEDNESDAY - Period 0 - يوسف الرفاعي - F2 (LAB)
+نظم تشغيل 1 - PRACTICAL - G3 | WEDNESDAY - Period 2 - يوسف الرفاعي - F2 (LAB)
+نظم تشغيل 1 - PRACTICAL - G4 | WEDNESDAY - Period 4 - يوسف الرفاعي - F2 (LAB)
+نظم تشغيل 1 - PRACTICAL - G5 | WEDNESDAY - Period 6 - يوسف الرفاعي - F2 (LAB)
+نظم تشغيل 1 - PRACTICAL - G6 | THURSDAY - Period 0 - يوسف الرفاعي - F2 (LAB)
+نظم تشغيل 1 - PRACTICAL - G7 | THURSDAY - Period 2 - يوسف الرفاعي - F2 (LAB)
+نظم تشغيل 1 - PRACTICAL - G8 | THURSDAY - Period 4 - يوسف الرفاعي - F2 (LAB)
+شبكات عصبونية - PRACTICAL - G1 | THURSDAY - Period 6 - مايا عساف - F2 (LAB)
+شبكات عصبونية - PRACTICAL - G2 | SUNDAY - Period 6 - مايا عساف - G2 (LAB)
+شبكات عصبونية - PRACTICAL - G3 | MONDAY - Period 0 - مايا عساف - G2 (LAB)
+شبكات عصبونية - PRACTICAL - G4 | MONDAY - Period 2 - مايا عساف - G2 (LAB)
+شبكات عصبونية - PRACTICAL - G5 | MONDAY - Period 4 - مايا عساف - G2 (LAB)
+شبكات عصبونية - PRACTICAL - G6 | MONDAY - Period 6 - مايا عساف - G2 (LAB)
+شبكات عصبونية - PRACTICAL - G7 | TUESDAY - Period 0 - مايا عساف - G2 (LAB)
+شبكات عصبونية - PRACTICAL - G8 | TUESDAY - Period 2 - مايا عساف - G2 (LAB)
+Validated assignments: 27

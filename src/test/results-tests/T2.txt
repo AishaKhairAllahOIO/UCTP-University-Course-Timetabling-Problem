@@ -1,0 +1,20 @@
+Periods per day: 9
+Case: 2 courses, 2 groups, 6 activities
+Total domain values: 20240
+Search started
+DEAD_ENDS_BY_DEPTH: 
+Success: true
+Visited: 7
+Tested: 36
+Rejected: 30
+Backtracks: 0
+Max depth: 6
+Search time: 1 ms
+Total time: 69 ms
+خوارزميات البحث الذكية - THEORY - Whole cohort | SUNDAY - Period 0 - باسل الخطيب - 1 (LECTURE_HALL)
+نظم تشغيل 1 - THEORY - Whole cohort | SUNDAY - Period 2 - مثنى خضر - 1 (LECTURE_HALL)
+خوارزميات البحث الذكية - PRACTICAL - G1 | SUNDAY - Period 4 - غفران كسحو - F2 (LAB)
+خوارزميات البحث الذكية - PRACTICAL - G2 | SUNDAY - Period 6 - غفران كسحو - F2 (LAB)
+نظم تشغيل 1 - PRACTICAL - G1 | MONDAY - Period 0 - يوسف الرفاعي - F2 (LAB)
+نظم تشغيل 1 - PRACTICAL - G2 | MONDAY - Period 2 - يوسف الرفاعي - F2 (LAB)
+Validated assignments: 6
